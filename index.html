@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Safe Builder</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section class="hero">
+      <div class="hero-copy">
+        <h1>Safe Builder</h1>
+        <p class="hero-text">
+          Susun blok langkah agar brankas bisa membaca PIN, mengecek jawaban, lalu membuka kunci.
+          Konsepnya diambil dari kode Arduino keypad, LCD, dan servo yang kamu pakai.
+        </p>
+      </div>
+      <div class="hero-card">
+        <h2>Mode Belajar</h2>
+        <p>
+          Kamu bisa menyusun blok, mencoba simulator, lalu melihat source code hasil susunan yang benar.
+          Salin kode hanya bisa dibuka dengan password guru.
+        </p>
+      </div>
+    </section>
+
+    <section class="workspace-grid">
+      <aside class="panel toolbox-panel">
+        <div class="panel-head">
+          <h2>Kotak Blok</h2>
+          <p>Tarik blok ke area susun.</p>
+        </div>
+        <div class="toolbox" id="toolbox">
+          <button class="block block-lcd" draggable="true" data-type="lcd-message" data-label="LCD: Masukkan PIN">
+            LCD: Tulis "Masukkan PIN"
+          </button>
+          <button class="block block-keypad" draggable="true" data-type="read-keypad" data-label="Baca keypad">
+            Keypad: Baca tombol
+          </button>
+          <button class="block block-check" draggable="true" data-type="check-pin" data-label="Cek PIN">
+            Logika: Cek PIN
+          </button>
+          <button class="block block-servo" draggable="true" data-type="open-servo" data-label="Buka servo">
+            Servo: Buka jika benar
+          </button>
+          <button class="block block-reset" draggable="true" data-type="reset-screen" data-label="Reset layar">
+            LCD: Reset layar
+          </button>
+          <button class="block block-clear" draggable="true" data-type="clear-input" data-label="Hapus input">
+            Tombol *: Hapus input
+          </button>
+        </div>
+      </aside>
+
+      <section class="panel builder-panel">
+        <div class="panel-head">
+          <h2>Area Susun</h2>
+          <p>Susun blok seperti puzzle. Urutan blok menentukan hasil simulasi.</p>
+        </div>
+        <div class="dropzone" id="dropzone" aria-label="Area menyusun blok">
+          <p class="dropzone-placeholder" id="dropzonePlaceholder">
+            Letakkan blok di sini mulai dari atas ke bawah.
+          </p>
+        </div>
+        <div class="builder-actions">
+          <button id="runButton" class="action primary">Jalankan</button>
+          <button id="checkButton" class="action secondary">Cek Urutan</button>
+          <button id="generateButton" class="action secondary">Generate Code</button>
+          <button id="unlockCopyButton" class="action secondary">Buka Copy</button>
+          <button id="copyCodeButton" class="action ghost" disabled>Copy Code</button>
+          <button id="resetButton" class="action ghost">Kosongkan</button>
+        </div>
+        <div class="feedback" id="feedback" aria-live="polite"></div>
+
+        <div class="code-panel">
+          <div class="code-panel__head">
+            <h3>Source Code</h3>
+            <p>Lihat dulu source code-nya. Copy baru aktif setelah password guru benar.</p>
+          </div>
+          <pre class="code-preview" id="codePreview">Belum ada code. Susun puzzle dengan benar lalu tekan Generate Code.</pre>
+        </div>
+      </section>
+
+      <section class="panel sim-panel">
+        <div class="panel-head">
+          <h2>Simulator Brankas</h2>
+          <p>Coba PIN `1234` lalu tekan `#`. Gunakan `*` untuk hapus.</p>
+        </div>
+
+        <div class="safe-sim">
+          <div class="lcd-screen">
+            <span id="lcdLine1">Masukkan PIN:</span>
+            <span id="lcdLine2">&nbsp;</span>
+          </div>
+
+          <div class="safe-body">
+            <div class="servo-lock" id="servoLock">
+              <div class="servo-arm"></div>
+            </div>
+            <div class="safe-door" id="safeDoor">
+              <span class="door-text">TERKUNCI</span>
+            </div>
+          </div>
+
+          <div class="pin-panel">
+            <div class="pin-display">
+              <span>Input:</span>
+              <strong id="pinPreview">-</strong>
+            </div>
+            <div class="keypad" id="keypad">
+              <button data-key="1">1</button>
+              <button data-key="2">2</button>
+              <button data-key="3">3</button>
+              <button data-key="A">A</button>
+              <button data-key="4">4</button>
+              <button data-key="5">5</button>
+              <button data-key="6">6</button>
+              <button data-key="B">B</button>
+              <button data-key="7">7</button>
+              <button data-key="8">8</button>
+              <button data-key="9">9</button>
+              <button data-key="C">C</button>
+              <button data-key="*">*</button>
+              <button data-key="0">0</button>
+              <button data-key="#">#</button>
+              <button data-key="D">D</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="log-card">
+          <h3>Catatan Sistem</h3>
+          <ul id="eventLog" class="event-log">
+            <li>Belum ada simulasi. Susun blok lalu tekan Jalankan.</li>
+          </ul>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <template id="workspaceBlockTemplate">
+    <div class="workspace-block" draggable="true">
+      <span class="workspace-block__label"></span>
+      <button class="workspace-block__remove" type="button" aria-label="Hapus blok">x</button>
+    </div>
+  </template>
+
+  <script src="script.js"></script>
+</body>
+</html>
